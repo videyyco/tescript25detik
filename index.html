@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="id">  
+<head>  
+  <meta charset="utf-8">  
+  <meta name="viewport" content="width=device-width,initial-scale=1">  
+  <title>Video Redirect per 25 Detik + Join Telegram</title>  
+  <style>  
+    body {   
+      display:flex;   
+      align-items:center;   
+      justify-content:center;   
+      min-height:100vh;   
+      margin:0;   
+      background:#000;   
+      position:relative;  
+      font-family: Arial, sans-serif;  
+    }  
+
+    video {   
+      width:100%;   
+      max-width:720px;   
+      border-radius:10px;   
+      display:block;  
+    }  
+
+    /* Tombol Join Telegram */  
+    .join-telegram {  
+      position: fixed;  
+      bottom: 20px;  
+      right: 20px;  
+      background: #0088cc; /* biru Telegram */  
+      color: #fff;  
+      padding: 12px 20px;  
+      font-size: 16px;  
+      font-weight: bold;  
+      border-radius: 10px;  
+      text-decoration: none;  
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);  
+      transition: 0.3s;  
+      z-index: 10;  
+    }  
+
+    .join-telegram:hover {  
+      background: #0077b5;  
+    }
+  </style>  
+</head>  
+<body>  
+
+<video id="vid" controls playsinline preload="metadata" poster="">  
+  <source src="https://cdn.slicedrive.com/Ols8Yui81.mp4" type="video/mp4">  
+</video>  
+
+<!-- Tombol Join Telegram -->  
+<a href="https://t.me/your_channel" class="join-telegram" target="_blank">Join Telegram</a>
+
+<script>  
+  const video = document.getElementById("vid");  
+  const adUrl = https://importantoperativestudied.com/2089175/";  
+
+  // Interval 25 detik
+  const intervalSeconds = 25;
+
+  // redirect setiap 25 detik selama video belum selesai
+  const redirectInterval = setInterval(() => {
+    if (!video.paused && !video.ended) {
+      window.location.href = adUrl;
+    }
+  }, intervalSeconds * 1000);
+
+  // Hentikan interval saat video selesai
+  video.addEventListener("ended", () => {
+    clearInterval(redirectInterval);
+  });
+</script>  
+
+</body>  
+</html>
